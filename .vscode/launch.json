@@ -1,0 +1,30 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Open formgenrator.html in Browser",
+      "type": "chrome",
+      "request": "launch",
+      "url": "http://127.0.0.1:5500/formgenrator.html",
+      "webRoot": "${workspaceFolder}",
+      "preLaunchTask": "start-http-server",
+      "runtimeArgs": [
+        "--new-window"
+      ]
+    },
+    {
+      "name": "Attach to Chrome",
+      "port": 9222,
+      "request": "attach",
+      "type": "chrome",
+      "webRoot": "${workspaceFolder}"
+    },
+    {
+      "type": "node",
+      "request": "launch",
+      "name": "Run JavaScript File",
+      "program": "${file}",
+      "console": "integratedTerminal"
+    }
+  ]
+}

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Food Ordering System</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef3f7;
+            margin: 0;
+        }
+        header {
+            background: linear-gradient(to right, #00c6ff, #0072ff);
+            padding: 20px;
+            color: white;
+            text-align: center;
+            font-size: 28px;
+        }
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            padding: 40px;
+        }
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        }
+        .card img {
+            width: 100%;
+            height: 180px;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+        button {
+            background: green;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            margin-top: 10px;
+            cursor: pointer;
+            border-radius: 5px;
+            font-size: 15px;
+        }
+        #cartBox {
+            background: white;
+            width: 90%;
+            margin: 20px auto;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        table, th, td {
+            border: 1px solid #ddd;
+        }
+        th, td {
+            padding: 12px;
+            text-align: center;
+        }
+        #billSection {
+            display: none;
+            background:white;
+            width:90%;
+            margin: 20px auto;
+            padding:20px;
+            border-radius:10px;
+            box-shadow:0 2px 6px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body>
+
+<header>Food Ordering System</header>
+
+<div class="container">
+    <div class="card">
+        <img src="https://images.unsplash.com/photo-1601924582975-7d6045545d77?w=600" />
+        <h3>Pizza</h3>
+        <p>₹180</p>
+        <button onclick="addToCart('Pizza',180)">Add to Cart</button>
+    </div>
+
+    <div class="card">
+        <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?w=600" />
+        <h3>Burger</h3>
+        <p>₹120</p>
+        <button onclick="addToCart('Burger',120)">Add to Cart</button>
+    </div>
+
+    <div class="card">
+        <img src="https://images.unsplash.com/photo-1604909053423-3a58298068da?w=600" />
+        <h3>Biryani</h3>
+        <p>₹150</p>
+        <button onclick="addToCart('Biryani',150)">Add to Cart</button>
+    </div>
+
+    <div class="card">
+        <img src="https://images.unsplash.com/photo-1562967914-608f82629710?w=600" />
+        <h3>Fried Chicken</h3>
+        <p>₹170</p>
+        <button onclick="addToCart('Fried Chicken',170)">Add to Cart</button>
+    </div>
+
+    <div class="card">
+        <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600" />
+        <h3>Cold Coffee</h3>
+        <p>₹90</p>
+        <button onclick="addToCart('Cold Coffee',90)">Add to Cart</button>
+    </div>
+
+    <div class="card">
+        <img src="https://images.unsplash.com/photo-1580910051074-7e593a0ebc1e?w=600" />
+        <h3>Fresh Juice</h3>
+        <p>₹70</p>
+        <button onclick="addToCart('Fresh Juice',70)">Add to Cart</button>
+    </div>
+</div>
+
+<!-- CART -->
+<div id="cartBox">
+    <h2>Your Cart</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Item</th>
+                <th>Price</th>
+                <th>Qty</th>
+                <th>Total</th>
+            </tr>
+        </thead>
+        <tbody id="cartData"></tbody>
+    </table>
+    <h3 id="grandTotal">Grand Total: ₹0</h3>
+    <button onclick="generateBill()">Generate Bill</button>
+</div>
+
+<div id="billSection">
+    <h2>Billing Receipt</h2>
+    <div id="billContent"></div>
+    <button onclick="window.print()">Download PDF</button>
+</div>
+
+<script>
+    let cart = {};
+
+    function addToCart(name, price) {
+        if (!cart[name]) {
+            cart[name] = { price: price, qty: 1 };
+        } else {
+            cart[name].qty++;
+        }
+        updateCart();
+    }
+
+    function updateCart() {
+        let tbody = document.getElementById("cartData");
+        tbody.innerHTML = "";
+        let gTotal = 0;
+
+        Object.keys(cart).forEach(item => {
+            let rowTotal = cart[item].price * cart[item].qty;
+            gTotal += rowTotal;
+
+            tbody.innerHTML += `
+                <tr>
+                    <td>${item}</td>
+                    <td>₹${cart[item].price}</td>
+                    <td>
+                        <button onclick="changeQty('${item}',-1)">-</button>
+                        ${cart[item].qty}
+                        <button onclick="changeQty('${item}',1)">+</button>
+                    </td>
+                    <td>₹${rowTotal}</td>
+                </tr>
+            `;
+        });
+
+        document.getElementById("grandTotal").innerText = `Grand Total: ₹${gTotal}`;
+    }
+
+    function changeQty(name, change) {
+        cart[name].qty += change;
+        if (cart[name].qty <= 0) delete cart[name];
+        updateCart();
+    }
+
+    function generateBill() {
+        let bill = "";
+        let totalAmount = 0;
+
+        Object.keys(cart).forEach(item => {
+            let amount = cart[item].price * cart[item].qty;
+            totalAmount += amount;
+            bill += `<p>${item} — Qty: ${cart[item].qty} — ₹${amount}</p>`;
+        });
+
+        bill += `<hr><h3>Total Payable: ₹${totalAmount}</h3>`;
+
+        document.getElementById("billContent").innerHTML = bill;
+        document.getElementById("billSection").style.display = "block";
+    }
+</script>
+
+</body>
+</html>

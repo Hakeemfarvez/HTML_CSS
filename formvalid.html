@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Form Validation</title>
+</head>
+<body>
+
+<h2>Form Validation</h2>
+
+<form id="myForm">
+    Name: <input type="text" id="name" placeholder="Enter your name"><br><br>
+    Email: <input type="email" id="email" placeholder="Enter your email"><br><br>
+    <button type="submit">Submit</button>
+</form>
+
+<p id="result"></p>
+
+<script>
+const form = document.getElementById("myForm");
+
+form.addEventListener("submit", function(event) {
+    event.preventDefault(); 
+
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const result = document.getElementById("result");
+
+    if (name === "" && email === "") {
+        result.innerHTML = "❌ Not Validated (Both fields are empty)";
+        result.style.color = "red";
+    } 
+    else if (name === "") {
+        result.innerHTML = "❌ Not Validated (Name is empty)";
+        result.style.color = "red";
+    } 
+    else if (email === "") {
+        result.innerHTML = "❌ Not Validated (Email is empty)";
+        result.style.color = "red";
+    } 
+    else {
+        result.innerHTML = "✅ Validated Successfully!";
+        result.style.color = "green";
+    }
+});
+</script>
+
+</body>
+</html>
